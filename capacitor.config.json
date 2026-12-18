@@ -1,0 +1,6 @@
+{
+  "appId": "mg.zohary.ficheavicole",
+  "appName": "Fiche Avicole",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f5f7fa" }
+}
