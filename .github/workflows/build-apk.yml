@@ -1,0 +1,18 @@
+{
+"name": "Construire l'APK",
+"on": ["push", "workflow_dispatch"],
+"jobs": {"build": {"runs-on": "ubuntu-latest", "steps": [
+{"uses": "actions/checkout@v4"},
+{"uses": "actions/setup-node@v4", "with": {"node-version": 20}},
+{"uses": "actions/setup-java@v4", "with": {"distribution": "temurin", "java-version": 17}},
+{"name": "Preparer www", "run": "mkdir -p www && cp index.html manifest.json service-worker.js icon-192.png icon-512.png www/"},
+{"name": "Installer", "run": "npm install"},
+{"name": "Creer Android", "run": "npx cap add android"},
+{"name": "Icone", "run": "RES=android/app/src/main/res; rm -rf $RES/mipmap-anydpi-v26; for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do mkdir -p $RES/mipmap-$d; cp www/icon-192.png $RES/mipmap-$d/ic_launcher.png; cp www/icon-192.png $RES/mipmap-$d/ic_launcher_round.png; cp www/icon-192.png $RES/mipmap-$d/ic_launcher_foreground.png; done"},
+{"name": "Code natif", "run": "cp MainActivity.java android/app/src/main/java/mg/zohary/ficheavicole/MainActivity.java"},
+{"name": "Cle de signature", "continue-on-error": true, "run": "mkdir -p ~/.android && rm -f ~/.android/debug.keystore && keytool -importkeystore -srckeystore signing.p12 -srcstoretype PKCS12 -srcstorepass android -destkeystore ~/.android/debug.keystore -deststoretype JKS -deststorepass android -destkeypass android -noprompt"},
+{"name": "Sync", "run": "npx cap sync android"},
+{"name": "Compiler", "run": "cd android && chmod +x gradlew && ./gradlew assembleDebug"},
+{"uses": "actions/upload-artifact@v4", "with": {"name": "Fiche-Avicole-APK", "path": "android/app/build/outputs/apk/debug/app-debug.apk"}}
+]}}
+}
