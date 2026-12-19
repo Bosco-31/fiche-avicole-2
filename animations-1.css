@@ -1,0 +1,77 @@
+/* ═══════════ COUCHE ANIMATIONS & STYLE (écran uniquement) ═══════════ */
+@media screen {
+  :root{--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);}
+
+  /* Apparition douce de l'app */
+  body{animation:fx-fade .45s var(--ease) both;}
+  @keyframes fx-fade{from{opacity:0}to{opacity:1}}
+  @keyframes fx-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes fx-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+  @keyframes fx-sheet{from{transform:translateY(100%)}to{transform:none}}
+  @keyframes fx-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes fx-toast{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+
+  /* Écrans du module Suivi : entrée + cartes en cascade */
+  .sv-enter{animation:fx-up .35s var(--ease) both;}
+  .sv-enter .sv-card,.sv-enter .sv-k,.sv-enter .sv-big{animation:fx-up .45s var(--ease) both;}
+  .sv-enter .sv-g>*:nth-child(1),.sv-enter>*:nth-child(3){animation-delay:.04s}
+  .sv-enter .sv-g>*:nth-child(2),.sv-enter>*:nth-child(4){animation-delay:.08s}
+  .sv-enter .sv-g>*:nth-child(3),.sv-enter>*:nth-child(5){animation-delay:.12s}
+  .sv-enter .sv-g>*:nth-child(4),.sv-enter>*:nth-child(6){animation-delay:.16s}
+  .sv-enter .sv-g>*:nth-child(n+5),.sv-enter>*:nth-child(n+7){animation-delay:.2s}
+  .sv-enter svg{animation:fx-reveal .9s var(--ease) .25s both;}
+
+  /* Cartes tactiles */
+  .sv-card,.sv-k,.sv-big,.visit-item{transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s;}
+  .sv-band:active,.sv-big:active{transform:scale(.98);}
+  .sv-big:hover,.sv-band:hover{box-shadow:0 10px 26px rgba(0,0,0,.18);border-color:var(--ac);}
+  .sv-big .ic{transition:transform .35s var(--spring);}
+  .sv-big:hover .ic,.sv-big:active .ic{transform:scale(1.18) rotate(-6deg);}
+
+  /* Onglets, barre du bas, bouton + */
+  .sv-tabs button{transition:color .2s,border-color .25s var(--ease),background .2s;}
+  .sv-tabs button:active{background:rgba(22,163,74,.1);}
+  .sv-bar{animation:fx-up .5s var(--ease) .1s both;}
+  .sv-bar button{transition:transform .2s var(--spring),color .2s;}
+  .sv-bar button:active{transform:scale(.88) translateY(2px);}
+  .sv-bar button span{transition:transform .25s var(--spring);}
+  .sv-bar button:active span{transform:translateY(-3px) scale(1.15);}
+  .sv-fab{animation:fx-pop .5s var(--spring) .2s both;transition:transform .2s var(--spring),box-shadow .2s;}
+  .sv-fab:active{transform:scale(.9) rotate(90deg);box-shadow:0 2px 8px rgba(22,163,74,.4);}
+
+  /* Fenêtres de saisie et messages */
+  .sv-modal{animation:fx-fade .2s ease both;}
+  .sv-modal form{animation:fx-sheet .38s var(--ease) both;}
+  .sv-modal input:focus,.sv-modal select:focus{box-shadow:0 0 0 4px rgba(22,163,74,.2);border-color:var(--ac);}
+  #toastHost>div{animation:fx-toast .35s var(--spring) both;}
+  .sv-chk{transition:background .2s,border-color .2s,transform .25s var(--spring);}
+  .sv-chk.on{animation:fx-pop .3s var(--spring);}
+  .sv-chk:active{transform:scale(.85);}
+  .sv-ib,.sv-x{transition:transform .2s var(--spring),filter .2s;}
+  .sv-ib:active,.sv-x:active{transform:scale(.88);}
+
+  /* Fiche de visite : pages, boutons, panneau d'export */
+  .step-page.active{animation:fx-up .4s var(--ease) both;}
+  .step-page.active fieldset{animation:fx-up .45s var(--ease) both;}
+  .step-page.active fieldset:nth-of-type(2){animation-delay:.05s}
+  .step-page.active fieldset:nth-of-type(3){animation-delay:.1s}
+  .step-page.active fieldset:nth-of-type(n+4){animation-delay:.15s}
+  .page-pill,.dock-btn,.checkbox-chip,.bio-opt,.seg-opt{transition:transform .2s var(--spring),background .2s,color .2s,box-shadow .2s,border-color .2s;}
+  .page-pill:active,.dock-btn:active{transform:scale(.94);}
+  .btn,button{transition:transform .18s var(--spring),box-shadow .2s var(--ease),filter .2s,background .2s;}
+  .btn:hover{box-shadow:0 8px 20px rgba(0,0,0,.18);filter:brightness(1.05);}
+  .actions .btn{position:relative;overflow:hidden;}
+  .actions .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s var(--ease);}
+  .actions .btn:active::after{transform:translateX(120%);}
+  .export-panel,.visits-history{animation:fx-up .5s var(--ease) both;}
+  .seg-opt.checked{animation:fx-pop .25s var(--spring);}
+  .progress-fill,.progress-bar-fill{transition:width .5s var(--ease);}
+  input,select,textarea{transition:border-color .2s,box-shadow .25s var(--ease),background .2s,transform .2s;}
+  input:focus,select:focus,textarea:focus{transform:translateY(-1px);}
+
+  /* Barre de défilement discrète */
+  *{scrollbar-width:thin;scrollbar-color:rgba(120,130,125,.4) transparent;}
+  ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(120,130,125,.4);border-radius:99px}
+
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+}
